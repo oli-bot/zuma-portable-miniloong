@@ -1,0 +1,54 @@
+diff --git a/source/CircleShoot/CircleShootApp.cpp b/source/CircleShoot/CircleShootApp.cpp
+index 945461a..f5c3867 100644
+--- a/source/CircleShoot/CircleShootApp.cpp
++++ b/source/CircleShoot/CircleShootApp.cpp
+@@ -144,6 +144,17 @@ void CircleShootApp::Init()
+         mProfile = mProfileMgr->GetAnyProfile();
+     }
+ 
++    // MiniLoong 移植补丁：掌机无键盘，无用户档案时不弹创建用户对话框，
++    // 自动创建默认档案 "player"（已有档案时逻辑不变，仍优先 CurUser/首个档案）。
++    if (!mProfile)
++    {
++        mProfile = mProfileMgr->AddProfile("player");
++        if (mProfile)
++        {
++            mProfileMgr->Save();
++        }
++    }
++
+     if (!mLevelParser->ParseLevelFile("levels/levels.xml"))
+     {
+         Popup(mLevelParser->GetErrorText());
+@@ -1475,7 +1486,11 @@ void CircleShootApp::DrawAboveWidgets(Graphics *g)
+             MoveToControllerWidget();
+             g->Translate(mControllerWidget->mX, mControllerWidget->mY);
+             Image *aImage = gSexyAppBase->mCursorImages[CURSOR_HAND];
+-            g->DrawImage(aImage, 0, 0);
++            // MiniLoong 移植补丁：手形光标绘制在按钮中心（原先贴左上角，
++            // 在宽按钮上会偏到最左边），居中显示更直观。
++            g->DrawImage(aImage,
++                         mControllerWidget->mWidth / 2 - aImage->GetWidth() / 2,
++                         mControllerWidget->mHeight / 2 - aImage->GetHeight() / 2);
+         }
+     }
+ }
+diff --git a/source/CircleShoot/Main.cpp b/source/CircleShoot/Main.cpp
+index d6cb66f..3b26e78 100644
+--- a/source/CircleShoot/Main.cpp
++++ b/source/CircleShoot/Main.cpp
+@@ -454,6 +454,14 @@ int main(int argc, char *argv[])
+ 
+     SDL_Log("Init");
+     app.Init();
++    // MiniLoong 移植补丁：掌机上从后台（SSH/前端列表之外）拉起时，主动请求
++    // 窗口激活并独占输入，避免手柄输入同时落到后台前端（LoongOS 列表）造成误点。
++    // 游戏内有确认退出路径（Back），退出后独占随窗口销毁自动释放。
++    if (app.mWindow)
++    {
++        SDL_RaiseWindow((SDL_Window *)app.mWindow);
++        SDL_SetWindowGrab((SDL_Window *)app.mWindow, SDL_TRUE);
++    }
+     SDL_Log("Start");
+     app.Start();
+     SDL_Log("Shutdown");

@@ -1,0 +1,32 @@
+# 第三方上游克隆（体积大，可随时按 evidence 中记录的 commit 重新获取）
+work/
+
+# 构建产物
+build/
+dist/
+out/
+cmake-build-*/
+
+# 用户自备的 Zuma Deluxe 游戏数据（六目录）及任何素材，严禁入库
+data/
+assets/
+properties/
+images/
+levels/
+sounds/
+music/
+fonts/
+*.pak
+*.dat
+*.zip
+*.tar.gz
+*.7z
+
+# 日志与大体积临时产物
+*.log
+*.o
+*.a
+*.dylib
+*.so
+*.dSYM/
+.DS_Store
