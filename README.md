@@ -97,8 +97,8 @@ tools/build-mlp1-game.sh   # 交叉编译本体 → dist/zuma-portable-mlp1/zuma
 **数据只放在本机与设备私有位置，不入库、不上传。**
 
 > **关于图标**：LoongOS PORTS 列表按入口脚本 basename 匹配同名 `Roms/PORTS/Imgs/<basename>.png`。
-> 本仓库的 `platforms/miniloong/icon.png` 是由主人自备正版拷贝里的原版石青蛙图标
-> （`SMALLFROGonPAD.gif`，108×108）最邻近放大并加透明底得到的 512×512 PNG；这是应主人要求、
+> 本仓库的 `platforms/miniloong/icon.png` 是主人自备正版拷贝里的原版应用图标（`祖玛传奇.ico`，256×256，
+> 与 Steam 官方 `common.icon` 的橙红石头「Z」一致）最邻近放大到 512×512 透明 PNG；这是应主人要求、
 > 参照 RoadRash（暴力摩托）做法加入的**唯一一枚图标例外**（版权归原权利人），其余游戏素材仍不入库。
 > 详见 `evidence/ports-icon-2026-12-26.md`。
 
