@@ -10,7 +10,7 @@
 | [kyle-sylvestre/CircleShootApp](https://github.com/kyle-sylvestre/CircleShootApp)（游戏逻辑，放入 `src/CircleShoot`） | `7a6a24789ce5b622214d60019df0996c4c066973` | 反编译源码 as-is + 修改部分 MIT，另附 PopCap Framework License |
 
 > **本项目不是 PopCap Games、Electronic Arts 或任何原权利人的官方产品，也未获其背书。**
-> 仓库**不包含任何游戏数据或素材**（图片、音频、字体、关卡、程序文件等），
+> 仓库**不包含任何游戏数据或素材**（图片、音频、字体、关卡、程序文件等；唯一例外是应主人要求加入的 PORTS 图标 `platforms/miniloong/icon.png`，见下），
 > 玩家必须自备从**合法购买**的 Zuma Deluxe 拷贝中取得的六个目录：
 > `properties/`、`images/`、`sounds/`、`levels/`、`music/`、`fonts/`。
 > 游戏数据不入库、不打包、不随构建产物分发。
@@ -21,7 +21,8 @@
 
 - 从掌机 PORTS 列表点“祖玛”启动、手柄识别、资源加载（约 3.5–3.9s）、主循环稳定运行；
 - 主人使用手柄完整打完一局，确认无输入串扰、按钮光标居中；
-- 正常退出（exit_code=0），用户档案/存档持久化保留。
+- 正常退出（exit_code=0），用户档案/存档持久化保留；
+- PORTS 列表显示官方石头「Z」图标（`Imgs/祖玛.png`，主人目视确认）。
 
 完整证据见 [`evidence/device-verified-2026-12-26.md`](evidence/device-verified-2026-12-26.md)，逐项状态见 [`PROGRESS.md`](PROGRESS.md)。
 
@@ -32,6 +33,10 @@
 1. **免键盘默认档案**：掌机没有键盘，无用户档案时自动创建默认档案 `player`，跳过创建用户的文本输入框。
 2. **手柄光标居中**：手柄选择按钮时的手形光标原先绘制在按钮左上角（宽按钮上偏到最左边），改为按按钮中心居中绘制。
 3. **窗口激活＋输入独占（兜底）**：启动后调用 `SDL_RaiseWindow` + `SDL_SetWindowGrab`。
+4. **PORTS 列表图标**：`platforms/miniloong/icon.png`（512×512 透明底，官方石头「Z」）部署为
+   `PORTS/Imgs/祖玛.png`，与入口脚本 `祖玛.sh` 同名：
+
+   <img src="platforms/miniloong/icon.png" width="160" alt="祖玛 PORTS 图标">
 
 启动器 [`platforms/miniloong/祖玛.sh`](platforms/miniloong/祖玛.sh)：
 

@@ -15,7 +15,7 @@
 | AArch64 交叉构建 | built | `dist/zuma-portable-mlp1/zuma-portable`（ELF aarch64，最高 GLIBC 2.38，音频依赖静态链接），`evidence/mlp1-build-2026-12-24.md` |
 | LoongOS 启动器（`platforms/miniloong/祖玛.sh`） | device-verified | 六目录守卫、noexec 复制到 `/tmp/zuma-portable/` 执行、持久化 `PORTS/zuma-userdata/`（档案/存档跨启动保留）、Wayland+GLES2、PulseAudio、Loong Gamepad 映射（A/B 对调）、日志 `/tmp/ZumaLoong.log` |
 | SSH 部署脚本（`tools/deploy-mlp1.sh`） | device-verified | `祖玛.sh` + 二进制 + README + `Imgs/祖玛.png` 逐文件 sha256 核对；`--with-data` 推六目录；`MLP_REFRESH=never` 默认 |
-| PORTS 列表图标（`Imgs/祖玛.png`） | implemented | 按 RoadRash 同名规则；源为自备正版原版应用图标 `祖玛传奇.ico`（256×256，与 Steam 官方 `common.icon` 石头「Z」一致）最邻近放大 2 倍到 512×512 透明 PNG（`platforms/miniloong/icon.png`，sha256 `aa7d27f9…`），随部署脚本写入并核对；详见 `evidence/ports-icon-2026-12-26.md` |
+| PORTS 列表图标（`Imgs/祖玛.png`） | device-verified | 按 RoadRash 同名规则；源为自备正版原版应用图标 `祖玛传奇.ico`（256×256，与 Steam 官方 `common.icon` 石头「Z」一致）最邻近放大 2 倍到 512×512 透明 PNG（`platforms/miniloong/icon.png`，sha256 `aa7d27f9…`），部署脚本写入并 sha256 核对；2026-12-26 主人已在掌机 PORTS 列表目视确认新图标；详见 `evidence/ports-icon-2026-12-26.md` |
 | 免键盘默认档案（`player`） | device-verified | 掌机无键盘，无用户档案时自动创建 `player` 跳过输入框；`users.dat`/`registry.regemu` 落盘并在重启动后加载 |
 | 输入路由 | device-verified | 手柄输入由 `loong_input` 按“前端（`loong_pangu`）启动的会话”路由；**必须从掌机 PORTS 列表点“祖玛”启动**，SSH 后台拉起不受控（详见 `evidence/device-verified-2026-12-26.md`） |
 | 手柄光标居中 | device-verified | `DrawAboveWidgets()` 手形光标从按钮左上角改为按钮中心绘制；主人确认测试通过 |
@@ -26,7 +26,7 @@
 - 游戏数据不由本项目分发，必须自备合法拷贝。
 - 必须由前端 PORTS 列表启动；新条目未出现在列表时在设备上执行 `/etc/init.d/S50loong restart` 刷新前端。
 - 音频输出未单独实测确认（启动器按 Diablo2/RoadRash 同款 PulseAudio 配置）。
-- PORTS 图标已补齐（`Imgs/祖玛.png`，官方石头「Z」原版应用图标放大版）；真机列表渲染以刷新后目视确认为准，见 evidence/ports-icon-2026-12-26.md。
+- PORTS 图标已补齐并真机确认（`Imgs/祖玛.png`，官方石头「Z」原版应用图标放大版），见 `evidence/ports-icon-2026-12-26.md`。
 - 设备 IP 为 DHCP 分配（验证时为 `192.168.31.99`），部署脚本按主机参数传入。
 
 ## 验证证据索引

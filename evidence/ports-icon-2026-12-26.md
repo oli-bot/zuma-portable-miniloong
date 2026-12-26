@@ -38,7 +38,9 @@
 - 刷新后的 `game_list_cache_c9912a4d02e4ded7ca2b2faf68639853` 含「祖玛」条目
   （`name=祖玛`、`file=祖玛.sh`，`image` 字段与暴力摩托/暗黑2 同为 `""`，由前端按同名规则加载 `Imgs/祖玛.png`）。
 
-### 2026-12-26 18:2x（改为官方石头「Z」）
+### 2026-12-26 18:1x（改为官方石头「Z」）
 
-- 已用 `tools/deploy-mlp1.sh` 覆盖设备 `PORTS/Imgs/祖玛.png` 并逐文件 sha256 核对通过；
-  刷新列表待主人确认后执行。
+- 已用 `tools/deploy-mlp1.sh` 覆盖设备 `PORTS/Imgs/祖玛.png` 并逐文件 sha256 核对通过
+  （`Imgs/祖玛.png` = `aa7d27f9d5f16bc1c8d10cc1c91e912586c46b1ac792f44d24419d3d6b8b77b0`）。
+- 列表刷新由另一会话在部署祖玛汉化时触发；**主人已在掌机 PORTS 列表目视看到新的石头「Z」图标**，
+  图标项达到 device-verified。
