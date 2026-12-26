@@ -54,7 +54,7 @@ README.md            本文件
 PROGRESS.md          逐项进度与状态
 RESEARCH.md          2026-12-23 路线调研记录（历史材料）
 patches/             对上游 CircleShootApp 的移植补丁（git apply，路径 source/CircleShoot/…）
-platforms/miniloong/ LoongOS 启动器 祖玛.sh
+platforms/miniloong/ LoongOS 启动器 祖玛.sh、PORTS 图标 icon.png（512×512，见下）
 tools/               上游拉取、AArch64 交叉构建、SSH 部署、设备探测脚本
 evidence/            调研、构建、部署、真机验证证据
 ```
@@ -92,8 +92,15 @@ tools/build-mlp1-game.sh   # 交叉编译本体 → dist/zuma-portable-mlp1/zuma
 
 ## 部署到掌机
 
-设备目录布局：`PORTS/祖玛.sh`、`PORTS/zuma-portable/zuma-portable`、`PORTS/zuma-portable/README.txt`；
-游戏数据放在 `PORTS/game/`（六目录）。**数据只放在本机与设备私有位置，不入库、不上传。**
+设备目录布局：`PORTS/祖玛.sh`、`PORTS/zuma-portable/zuma-portable`、`PORTS/zuma-portable/README.txt`、
+`PORTS/Imgs/祖玛.png`（PORTS 列表图标，与启动器同名）；游戏数据放在 `PORTS/game/`（六目录）。
+**数据只放在本机与设备私有位置，不入库、不上传。**
+
+> **关于图标**：LoongOS PORTS 列表按入口脚本 basename 匹配同名 `Roms/PORTS/Imgs/<basename>.png`。
+> 本仓库的 `platforms/miniloong/icon.png` 是由主人自备正版拷贝里的原版石青蛙图标
+> （`SMALLFROGonPAD.gif`，108×108）最邻近放大并加透明底得到的 512×512 PNG；这是应主人要求、
+> 参照 RoadRash（暴力摩托）做法加入的**唯一一枚图标例外**（版权归原权利人），其余游戏素材仍不入库。
+> 详见 `evidence/ports-icon-2026-12-26.md`。
 
 ```bash
 # 只读探测设备前提（动态库、glibc、/dev/input、sdcard 挂载）

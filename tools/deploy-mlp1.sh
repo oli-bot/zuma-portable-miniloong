@@ -13,6 +13,7 @@
 #   $PORTS/祖玛.sh                              启动器
 #   $PORTS/zuma-portable/zuma-portable          AArch64 二进制
 #   $PORTS/zuma-portable/README.txt             包说明
+#   $PORTS/Imgs/祖玛.png                         PORTS 列表图标（与 祖玛.sh 同名，LoongOS 按 basename 匹配）
 #   $PORTS/game/{六目录}/                       仅 --with-data：来自本地 work/game/（用户自备正版数据）
 #
 # 游戏数据绝不进入仓库、也绝不随 tar 包分发；--with-data 时直接从 work/game/ 流式推到设备。
@@ -27,6 +28,7 @@ REFRESH="${MLP_REFRESH:-never}"
 LAUNCHER="$ROOT/platforms/miniloong/祖玛.sh"
 BIN_SRC="$ROOT/dist/zuma-portable-mlp1/zuma-portable"
 README_SRC="$ROOT/dist/zuma-portable-mlp1/README.txt"
+ICON_SRC="$ROOT/platforms/miniloong/icon.png"
 DATA_SRC="$ROOT/work/game"
 RR_DEPLOY="$ROOT/../RoadRash/platforms/miniloong/deploy-port.sh"
 SIX_DIRS="properties images sounds levels music fonts"
@@ -35,6 +37,8 @@ DEST_LAUNCHER="$PORTS/祖玛.sh"
 DEST_BIN_DIR="$PORTS/zuma-portable"
 DEST_BIN="$DEST_BIN_DIR/zuma-portable"
 DEST_README="$DEST_BIN_DIR/README.txt"
+DEST_ICON_DIR="$PORTS/Imgs"
+DEST_ICON="$DEST_ICON_DIR/祖玛.png"
 DEST_DATA="$PORTS/game"
 STAGE_REMOTE="$PORTS/.zuma-deploy.staging"
 
@@ -118,7 +122,7 @@ file_sha() {
 # ---------------------------------------------------------------------------
 # 本地前置检查
 # ---------------------------------------------------------------------------
-for f in "$LAUNCHER" "$BIN_SRC" "$README_SRC"; do
+for f in "$LAUNCHER" "$BIN_SRC" "$README_SRC" "$ICON_SRC"; do
     if [ ! -f "$f" ]; then
         echo "错误：缺少本地文件 $f" >&2
         exit 1
@@ -176,6 +180,8 @@ if [ "$DRY_RUN" -eq 1 ]; then
     printf '           sha256 %s\n' "$(file_sha "$BIN_SRC")"
     printf '  %-8s %s -> %s\n' "readme" "dist/zuma-portable-mlp1/README.txt" "$DEST_README"
     printf '           sha256 %s\n' "$(file_sha "$README_SRC")"
+    printf '  %-8s %s -> %s\n' "icon" "platforms/miniloong/icon.png" "$DEST_ICON"
+    printf '           sha256 %s\n' "$(file_sha "$ICON_SRC")"
     if [ "$WITH_DATA" -eq 1 ]; then
         printf '  %-8s %s/{%s} -> %s/\n' "data" "work/game" "$SIX_DIRS" "$DEST_DATA"
         printf '           %s 个文件，约 %s MiB；逐文件 sha256 清单摘要核对（不写入仓库、不打包）\n' \
@@ -246,6 +252,19 @@ chmod 755 $(quote "$DEST_BIN") $(quote "$DEST_LAUNCHER") 2>/dev/null || true
 rm -rf $(quote "$STAGE_REMOTE")
 sync"
 echo "binary/readme 已就位：$DEST_BIN"
+
+upload_icon() {
+    local tmp="$DEST_ICON_DIR/.zuma-icon.staging"
+    echo "== 上传 PORTS 图标（${DEST_ICON}） =="
+    sshcmd "mkdir -p $(quote "$DEST_ICON_DIR")"
+    sshcmd "umask 077; cat > $(quote "$tmp")" <"$ICON_SRC"
+    sshcmd "set -e
+mv -f $(quote "$tmp") $(quote "$DEST_ICON")
+chmod 644 $(quote "$DEST_ICON") 2>/dev/null || true
+sync"
+    echo "图标已就位：${DEST_ICON}"
+}
+upload_icon
 
 upload_launcher_direct() {
     local tmp="$PORTS/.zuma-launcher.staging"
@@ -319,6 +338,7 @@ verify_file() {
 verify_file "$LAUNCHER" "$DEST_LAUNCHER" "$DEST_LAUNCHER"
 verify_file "$BIN_SRC" "$DEST_BIN" "$DEST_BIN"
 verify_file "$README_SRC" "$DEST_README" "$DEST_README"
+verify_file "$ICON_SRC" "$DEST_ICON" "$DEST_ICON"
 
 if [ "$WITH_DATA" -eq 1 ]; then
     # 逐文件 sha256 清单：两侧都按 “hash<两空格>路径” 归一化、按字节序排序后取清单摘要，
